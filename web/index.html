@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JARVIS</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22%2305070a%22 stroke=%22%2343e6ff%22 stroke-width=%222%22/><circle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%2343e6ff%22/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">J.A.R.V.I.S.</div>
+      <div class="clock" id="clock">--:--:--</div>
+    </header>
+
+    <div class="readout readout--tl" id="readoutMic">
+      <span class="readout__label">AUDIO EINGANG</span>
+      <span class="readout__value" id="micState">GETRENNT</span>
+    </div>
+    <div class="readout readout--tr" id="readoutNet">
+      <span class="readout__label">SPRACHSYNTHESE</span>
+      <span class="readout__value" id="ttsState">BEREIT</span>
+    </div>
+
+    <main class="stage">
+      <button class="reactor" id="reactor" type="button" aria-label="Zum Sprechen tippen oder halten">
+        <svg class="reactor__ring reactor__ring--outer" viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="188" />
+        </svg>
+        <svg class="reactor__ring reactor__ring--ticks" viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="160" />
+        </svg>
+        <svg class="reactor__arcs" viewBox="0 0 400 400">
+          <circle class="arc arc--a" cx="200" cy="200" r="138" />
+          <circle class="arc arc--b" cx="200" cy="200" r="120" />
+        </svg>
+        <div class="reactor__core" id="core">
+          <div class="reactor__glow"></div>
+          <div class="reactor__label" id="coreLabel">BEREIT</div>
+        </div>
+      </button>
+
+      <p class="transcript" id="transcript" aria-live="polite"></p>
+      <p class="hint" id="hint">Tippe auf den Kern oder halte die Leertaste gedrückt, um zu sprechen.</p>
+    </main>
+
+    <aside class="log" id="log" aria-live="polite">
+      <div class="log__title">PROTOKOLL</div>
+      <div class="log__entries" id="logEntries"></div>
+    </aside>
+
+    <footer class="controls">
+      <button class="btn" id="talkBtn" type="button">🎙 Sprechen</button>
+      <button class="btn btn--ghost" id="continuousBtn" type="button" aria-pressed="false">Dauerlauschen: Aus</button>
+      <button class="btn btn--ghost" id="stopBtn" type="button">Stopp</button>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

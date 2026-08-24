@@ -1,0 +1,13 @@
+{
+  "name": "jarvis-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency backend for the JARVIS voice interface (serves the UI, proxies skills like news).",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
